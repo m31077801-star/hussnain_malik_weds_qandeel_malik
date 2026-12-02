@@ -1,0 +1,485 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --red-deep: #6b111d;
+  --red-rich: #8c1b2b;
+  --red-soft: #9c3140;
+  --gold-accent: #b88938;
+  --text-dark: #49131b;
+  --text-muted: #6c2a34;
+  --white-veil: rgba(255, 252, 252, 0.84);
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: #2b0b10;
+  font-family: "Montserrat", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-stack {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  position: relative;
+}
+
+.invite-sheet {
+  width: 100%;
+  min-height: 100svh;
+  aspect-ratio: 9 / 16;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.hidden-ui {
+  display: none !important;
+}
+
+.unlocked-wrapper.is-locked {
+  display: none;
+}
+
+.unlocked-wrapper.is-open {
+  display: block;
+  animation: fadeReveal 0.6s ease forwards;
+}
+
+@keyframes fadeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Audio Button */
+.audio-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-rich));
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(107, 17, 29, 0.35);
+}
+
+/* ==================== PAGE 1 (MOBILE CENTERED) ==================== */
+.sheet-1 {
+  background-image: url("./assets/front-page.png");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 24px;
+}
+
+.sheet-1-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: auto;
+  transform: none;
+}
+
+.monogram-box {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 56%, rgba(255, 255, 255, 0) 78%);
+  border-radius: 50%;
+}
+
+.monogram-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fallback-mono {
+  display: none;
+  font-family: "Cinzel", serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+
+.open-btn {
+  padding: 13px 28px;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-deep), var(--red-rich));
+  color: #ffffff;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(107, 17, 29, 0.32);
+  transition: transform 0.2s ease;
+}
+
+.open-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==================== PAGE 2 ==================== */
+.sheet-2 {
+  background-image: url("./assets/2nd.png");
+}
+
+.sheet-2-content {
+  width: 100%;
+  max-width: 340px;
+  padding: 18px 14px;
+  text-align: center;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.86) 62%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 18px;
+}
+
+.bismillah-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--red-deep);
+  margin-bottom: 10px;
+}
+
+.script-name {
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(2.15rem, 8.2vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.4px;
+  color: var(--red-deep);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+}
+
+.love-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 98px;
+  margin: 8px 0;
+}
+
+.love-img {
+  max-width: 115px;
+  max-height: 92px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+}
+
+.fallback-heart {
+  font-size: 1.8rem;
+  color: var(--gold-accent);
+}
+
+/* ==================== PAGE 3 ==================== */
+.sheet-3 {
+  background-image: url("./assets/3rd.png");
+}
+
+.sheet-3-content {
+  width: 100%;
+  max-width: 325px;
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--white-veil);
+  border-radius: 16px;
+}
+
+.dua-text {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.gold-line {
+  width: 66px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+  margin: 12px auto;
+}
+
+.parents-invite {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  line-height: 1.48;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.red-highlight {
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  color: var(--red-deep);
+  letter-spacing: 0.5px;
+}
+
+.couple-formal {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.04rem;
+  line-height: 1.42;
+  color: var(--red-deep);
+}
+
+.couple-formal strong {
+  font-size: 1.16rem;
+}
+
+.relation-tag {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.with-word {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--red-rich);
+}
+
+/* ==================== PAGE 4 ==================== */
+.sheet-4 {
+  background-image: url("./assets/4th.png");
+  justify-content: center;
+}
+
+.sheet-4-header {
+  width: 80%;
+  margin: 0 auto 12px;
+}
+
+.events-intro {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.96rem;
+  line-height: 1.42;
+  color: var(--text-dark);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.84);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.capsules-container {
+  width: 84%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.capsule-slot {
+  min-height: 92px;
+  padding: 10px 22px;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.capsule-slot h3 {
+  font-family: "Cinzel", serif;
+  font-size: 1.02rem;
+  color: var(--red-deep);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.cap-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.cap-detail {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==================== PAGE 5 ==================== */
+.sheet-5 {
+  background-image: url("./assets/rsvp-countdown.png");
+}
+
+.sheet-5-content {
+  width: 100%;
+  max-width: 330px;
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--white-veil);
+  border-radius: 16px;
+}
+
+.mini-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--red-deep);
+  margin-bottom: 12px;
+}
+
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cd-item {
+  background: #ffffff;
+  border: 1px solid rgba(184, 137, 56, 0.45);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.cd-item span {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+
+.cd-item small {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.hosted-by {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.family-name {
+  font-family: "Cinzel", serif;
+  font-size: 1.02rem;
+  color: var(--red-deep);
+  margin-bottom: 16px;
+}
+
+.wa-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1ea952, #128c7e);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(18, 140, 126, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.wa-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==================== PAGE 6 ==================== */
+.sheet-6 {
+  background-image: url("./assets/humble-prayer.png");
+}
+
+.sheet-6-content {
+  width: 100%;
+  max-width: 325px;
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--white-veil);
+  border-radius: 16px;
+}
+
+.prayer-heading {
+  font-family: "Cinzel", serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--red-deep);
+  margin-bottom: 10px;
+}
+
+.arabic-dua {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--red-deep);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.prayer-body {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.prayer-sign {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.98rem;
+  color: var(--red-deep);
+  margin-bottom: 14px;
+}
+
+.top-btn {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--red-rich);
+  text-decoration: none;
+  border-bottom: 1px solid var(--red-rich);
+  padding-bottom: 2px;
+}
