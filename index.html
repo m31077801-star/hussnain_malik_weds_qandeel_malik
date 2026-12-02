@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hussnain Younis Malik &amp; Qandeel Fatima Malik | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-red-white">
+
+  <!-- Background Nasheed (Starts at 10s with Smooth Fade-In when Open Invitation is clicked) -->
+  <audio id="bg-nasheed" preload="auto" playsinline loop>
+    <source src="./assets/nasheed.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Nasheed Toggle Button (Appears after opening invitation) -->
+  <button id="audio-toggle" class="audio-btn hidden-ui" aria-label="Toggle Nasheed">
+    <span id="audio-icon">🔊</span>
+    <span id="audio-label">Nasheed</span>
+  </button>
+
+  <main class="card-stack">
+
+    <!-- ==================== PAGE 1: FRONT COVER (CENTERED) ==================== -->
+    <section id="page1" class="invite-sheet sheet-1">
+      <div class="sheet-1-content">
+        <div class="monogram-box">
+          <img
+            src="./assets/monogram.png"
+            alt="Q & H Monogram"
+            class="monogram-img"
+            onerror="this.style.display='none'; document.getElementById('fallback-mono').style.display='block';"
+          />
+          <span id="fallback-mono" class="fallback-mono">Q &amp; H</span>
+        </div>
+
+        <button id="open-invite-btn" class="open-btn" type="button">
+          Open Invitation ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== UNLOCKED PAGES (HIDDEN UNTIL CLICK) ==================== -->
+    <div id="unlocked-pages" class="unlocked-wrapper is-locked">
+
+      <!-- PAGE 2: BISMILLAH & COUPLE NAMES -->
+      <section id="page2" class="invite-sheet sheet-2">
+        <div class="sheet-2-content">
+          <p class="bismillah-text page2-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+
+          <h1 class="script-name">Hussnain Younis Malik</h1>
+
+          <div class="love-divider">
+            <img
+              src="./assets/love.png"
+              alt="Love Symbol"
+              class="love-img"
+              onerror="this.outerHTML='<span class=&quot;fallback-heart&quot;>♥</span>';"
+            />
+          </div>
+
+          <h1 class="script-name">Qandeel Fatima Malik</h1>
+        </div>
+      </section>
+
+      <!-- PAGE 3: PARENTS INVITATION & DUA -->
+      <section id="page3" class="invite-sheet sheet-3">
+        <div class="sheet-3-content">
+          <p class="dua-text">
+            “May Allah shower His choicest blessings upon this sacred bond, filling their lives with love, tranquility, and endless barakah.”
+          </p>
+
+          <div class="gold-line"></div>
+
+          <p class="parents-invite">
+            With the grace of Almighty Allah,<br />
+            <strong class="red-highlight">Zulfikar Malik</strong><br />
+            cordially invites you to grace the auspicious wedding ceremony of his beloved son
+          </p>
+
+          <p class="couple-formal">
+            <strong>Hussnain Younis Malik</strong><br />
+            <span class="relation-tag">(Son of Zulfikar Malik)</span><br />
+            <em class="with-word">with</em><br />
+            <strong>Qandeel Fatima Malik</strong><br />
+            <span class="relation-tag">(Daughter of Naeem Ahmed Malik)</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- PAGE 4: EVENTS IN 3 CAPSULE BOXES -->
+      <section id="page4" class="invite-sheet sheet-4">
+        <div class="sheet-4-header">
+          <p class="events-intro">
+            Your presence and heartfelt prayers will make our celebrations truly memorable. Join us on these joyous occasions:
+          </p>
+        </div>
+
+        <div class="capsules-container">
+          <div class="capsule-slot">
+            <h3>Mehndi</h3>
+            <p class="cap-date">Monday, 15 March 2027</p>
+            <p class="cap-detail">Time: To Be Announced Soon &bull; Venue: To Be Announced Soon</p>
+          </div>
+
+          <div class="capsule-slot">
+            <h3>Barat</h3>
+            <p class="cap-date">Tuesday, 16 March 2027</p>
+            <p class="cap-detail">Time: To Be Announced Soon &bull; Venue: To Be Announced Soon</p>
+          </div>
+
+          <div class="capsule-slot">
+            <h3>Walima</h3>
+            <p class="cap-date">Wednesday, 17 March 2027</p>
+            <p class="cap-detail">Time: To Be Announced Soon &bull; Venue: To Be Announced Soon</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: COUNTDOWN & WHATSAPP CONFIRMATION -->
+      <section id="page5" class="invite-sheet sheet-5">
+        <div class="sheet-5-content">
+          <p class="mini-tag">COUNTING DOWN TO THE BIG DAY</p>
+          <div id="countdown" class="countdown-row">
+            <div class="cd-item"><span id="days">00</span><small>Days</small></div>
+            <div class="cd-item"><span id="hours">00</span><small>Hours</small></div>
+            <div class="cd-item"><span id="minutes">00</span><small>Mins</small></div>
+            <div class="cd-item"><span id="seconds">00</span><small>Secs</small></div>
+          </div>
+
+          <div class="gold-line"></div>
+
+          <p class="hosted-by">Awaiting Your Gracious Presence</p>
+          <h3 class="family-name">Mr. &amp; Mrs. Malik Family</h3>
+
+          <a
+            href="https://wa.me/923338616789?text=Assalam-o-Alaikum!%20Congratulations%20on%20Hussnain%20Younis%20Malik%20and%20Qandeel%20Fatima%20Malik%27s%20wedding.%20Confirming%20our%20presence%20InshaAllah."
+            target="_blank"
+            rel="noopener"
+            class="wa-icon-btn"
+            aria-label="Confirm Presence on WhatsApp"
+            title="Confirm Presence on WhatsApp"
+          >
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+              <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.622h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.715 12.715 0 0 0 16.004 3.2zm0 23.412h-.004a10.6 10.6 0 0 1-5.406-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.676c0-5.854 4.764-10.618 10.622-10.618 2.836 0 5.502 1.106 7.506 3.112a10.55 10.55 0 0 1 3.108 7.51c0 5.856-4.764 10.608-10.658 10.608zm5.826-7.952c-.32-.16-1.89-.932-2.182-1.038-.294-.106-.506-.16-.72.16-.212.32-.824 1.038-1.01 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.732-.986-2.372-.26-.624-.524-.54-.72-.55l-.612-.01c-.214 0-.56.08-.852.4-.294.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.33 1.358.526 1.822.674.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374z"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- PAGE 6: HUMBLE PRAYER -->
+      <section id="page6" class="invite-sheet sheet-6">
+        <div class="sheet-6-content">
+          <p class="prayer-heading">A Humble Prayer</p>
+          <p class="arabic-dua">
+            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="prayer-body">
+            “May Allah bless you both, shower His blessings upon you, and unite you together in goodness, love, and harmony.”
+          </p>
+          <p class="prayer-sign">— With Warm Regards,<br />Mr. &amp; Mrs. Malik Family</p>
+          <a href="#page1" class="top-btn">Back to Top ↑</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("open-invite-btn");
+    const unlockedWrap = document.getElementById("unlocked-pages");
+    const page2 = document.getElementById("page2");
+    const audio = document.getElementById("bg-nasheed");
+    const audioBtn = document.getElementById("audio-toggle");
+    const audioIcon = document.getElementById("audio-icon");
+    const audioLabel = document.getElementById("audio-label");
+
+    let isPlaying = false;
+    let fadeTimer = null;
+    let isFadingOutAtEnd = false;
+
+    function clearFadeTimer() {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function fadeVolumeTo(targetVol, durationMs = 900, onDone = null) {
+      clearFadeTimer();
+      const startVol = typeof audio.volume === "number" ? audio.volume : 0;
+      const steps = Math.max(1, Math.floor(durationMs / 60));
+      let currentStep = 0;
+
+      fadeTimer = setInterval(() => {
+        if (audio.paused) {
+          clearFadeTimer();
+          return;
+        }
+        currentStep++;
+        const nextVol = startVol + ((targetVol - startVol) * currentStep) / steps;
+        audio.volume = Math.max(0, Math.min(1, Number(nextVol.toFixed(2))));
+
+        if (currentStep >= steps) {
+          clearFadeTimer();
+          audio.volume = targetVol;
+          if (typeof onDone === "function") onDone();
+        }
+      }, 60);
+    }
+
+    function seekNasheedToTen() {
+      try {
+        if (!audio.duration || audio.duration > 10) {
+          audio.currentTime = 10;
+        }
+      } catch (e) {}
+    }
+
+    function startNasheedFadeIn() {
+      if (!audio) return;
+
+      if (!audio.paused) {
+        isPlaying = true;
+        audioIcon.innerText = "🔊";
+        audioLabel.innerText = "Pause";
+        fadeVolumeTo(0.75, 700);
+        return;
+      }
+
+      audio.volume = 0.05;
+
+      audio.play().then(() => {
+        isPlaying = true;
+        audioIcon.innerText = "🔊";
+        audioLabel.innerText = "Pause";
+
+        if (audio.readyState >= 1) {
+          seekNasheedToTen();
+        } else {
+          audio.addEventListener("loadedmetadata", seekNasheedToTen, { once: true });
+        }
+
+        fadeVolumeTo(0.75, 1100);
+      }).catch((err) => {
+        console.log("Audio play error:", err);
+        isPlaying = false;
+        audioIcon.innerText = "🔇";
+        audioLabel.innerText = "Play";
+      });
+    }
+
+    openBtn.addEventListener("click", () => {
+      unlockedWrap.classList.remove("is-locked");
+      unlockedWrap.classList.add("is-open");
+      audioBtn.classList.remove("hidden-ui");
+
+      setTimeout(() => {
+        page2.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+
+      startNasheedFadeIn();
+    });
+
+    audioBtn.addEventListener("click", () => {
+      if (!audio.paused) {
+        isPlaying = false;
+        audioIcon.innerText = "🔇";
+        audioLabel.innerText = "Play";
+        fadeVolumeTo(0, 450, () => {
+          audio.pause();
+          audio.volume = 0.75;
+        });
+      } else {
+        startNasheedFadeIn();
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.paused || !audio.duration || isNaN(audio.duration)) return;
+      const remaining = audio.duration - audio.currentTime;
+      if (remaining <= 1.2 && !isFadingOutAtEnd && audio.volume > 0.05) {
+        isFadingOutAtEnd = true;
+        fadeVolumeTo(0.05, 1000);
+      } else if (remaining > 1.5) {
+        isFadingOutAtEnd = false;
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      isFadingOutAtEnd = false;
+      seekNasheedToTen();
+      audio.volume = 0.05;
+      audio.play().then(() => {
+        fadeVolumeTo(0.75, 1000);
+      }).catch(() => {});
+    });
+
+    const targetDate = new Date("2027-03-15T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
