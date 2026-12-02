@@ -292,39 +292,42 @@ body {
   color: var(--red-rich);
 }
 
-/* ==================== PAGE 4 ==================== */
+/* ==================== PAGE 4 (FIXED SPACING & CAPSULE FIT) ==================== */
 .sheet-4 {
   background-image: url("./assets/4th.png");
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 46px;
+  padding-bottom: 24px;
 }
 
 .sheet-4-header {
-  width: 78%;
-  margin: 0 auto 10px;
+  width: 76%;
+  margin: 0 auto 14px;
+  flex-shrink: 0;
 }
 
 .events-intro {
   font-family: "Cormorant Garamond", serif;
-  font-size: 0.92rem;
-  line-height: 1.38;
+  font-size: 0.84rem;
+  line-height: 1.32;
   color: var(--text-dark);
   text-align: center;
-  background: rgba(255, 255, 255, 0.86);
-  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 10px;
   border-radius: 10px;
 }
 
 .capsules-container {
   width: 82%;
-  margin: 0 auto;
+  margin: 4px auto 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .capsule-slot {
-  min-height: 88px;
-  padding: 8px 18px;
+  height: 92px;
+  padding: 6px 24px;
   background: transparent;
   border: none;
   border-radius: 999px;
@@ -333,29 +336,32 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  overflow: hidden;
 }
 
 .capsule-slot h3 {
   font-family: "Cinzel", serif;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  line-height: 1.15;
   color: var(--red-deep);
   letter-spacing: 1px;
   margin-bottom: 2px;
 }
 
 .cap-date {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--text-dark);
 }
 
 .cap-detail {
-  font-size: 0.68rem;
-  line-height: 1.25;
+  font-size: 0.63rem;
+  line-height: 1.2;
   color: var(--text-muted);
   margin-top: 2px;
+  max-width: 88%;
 }
-
 /* ==================== PAGE 5 ==================== */
 .sheet-5 {
   background-image: url("./assets/rsvp-countdown.png");
